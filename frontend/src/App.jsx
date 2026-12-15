@@ -8,7 +8,7 @@ import {
   ArrowUpDown, Search,
 } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = "https://fraud-detection-02f5e.containers.snapdeploy.app";
 const SAMPLE_URL = "/samples/TRACE_Sample_Transactions.csv";
 const NAV = [
   { label: "Overview", icon: LayoutDashboard },
