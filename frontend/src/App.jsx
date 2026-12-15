@@ -112,7 +112,7 @@ function SingleAnalysis() {
     setLoading(true);
     try {
       const body = await wait((async () => {
-        const res = await fetch(`${API_URL}/api/predict-single`, {
+        const res = await fetch(`${API}/api/predict-single`, {
           method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
         });
         const b = await res.json();
@@ -289,7 +289,7 @@ function CSVAnalysis() {
     try {
       const body = await wait((async () => {
         const fd = new FormData(); fd.append("file", f);
-        const res = await fetch(`${API_URL}/api/predict`, { method: "POST", body: fd });
+        const res = await fetch(`${API}/api/predict`, { method: "POST", body: fd });
         const b = await res.json();
         if (!res.ok) throw new Error(typeof b.detail === "string" ? b.detail : "CSV analysis failed.");
         return b;
@@ -522,7 +522,7 @@ export default function App() {
   const [api, setApi] = useState(null);
   useEffect(() => {
     let on = true;
-    const ping = () => fetch(`${API_URL}/health`).then((r) => on && setApi(r.ok)).catch(() => on && setApi(false));
+    const ping = () => fetch(`${API}/health`).then((r) => on && setApi(r.ok)).catch(() => on && setApi(false));
     ping(); const t = setInterval(ping, 8000);
     return () => { on = false; clearInterval(t); };
   }, []);
